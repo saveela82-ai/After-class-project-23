@@ -1,0 +1,43 @@
+<html>
+    <head>
+        <title>AfterClassProject 23</title>
+        <style>
+            body{
+                text-align: center;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            #number{
+                font-size: 100px;
+            }
+            #number-hover{
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <div>Click on the number to stop/start</div>
+        <div id="number" onclick="stopstart()"></div>
+        <script>
+            var number = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+            var stopped = true;
+            var t;
+            function change(){
+                var random=Math.floor(Math.random()*10);
+                document.getElementById("number").innerHTML=number[random];
+            }
+            function stopstart(){
+             if (stopped){
+              stopped=false;
+              t=setInterval(change,100);
+             }
+              else {
+                clearInterval(t);
+                stopped=true;
+              }
+            }
+           window.onload=function(){
+             stopstart();
+           }
+        </script>
+    </body>
+</html>
